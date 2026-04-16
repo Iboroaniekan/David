@@ -1,0 +1,91 @@
+body{
+    background:#f8fafc;
+    font-family:'Segoe UI',sans-serif;
+}
+
+.edit-wrapper{
+    max-width:950px;
+    margin:auto;
+}
+
+.edit-header h2{
+    font-size:2rem;
+}
+
+.alert-info{
+    border-radius:14px;
+    border:none;
+    background:#eff6ff;
+    color:#1e40af;
+    padding:18px 20px;
+}
+
+.listing-preview{
+    background:#fff;
+    border-radius:18px;
+    padding:20px;
+    display:flex;
+    gap:20px;
+    align-items:center;
+    box-shadow:0 10px 25px rgba(0,0,0,.05);
+}
+
+.shop-preview{
+    width:180px;
+    height:140px;
+    object-fit:cover;
+    border-radius:14px;
+}
+
+.listing-info{
+    flex:1;
+}
+
+.edit-card{
+    background:#fff;
+    padding:35px;
+    border-radius:18px;
+    box-shadow:0 10px 25px rgba(0,0,0,.05);
+}
+
+label{
+    font-weight:600;
+    margin-bottom:6px;
+}
+
+.form-control{
+    border-radius:10px;
+    padding:12px;
+    border:1px solid #dbe2ea;
+}
+
+.form-control:focus{
+    border-color:#0d6efd;
+    box-shadow:0 0 0 .15rem rgba(13,110,253,.15);
+}
+
+.btn-primary{
+    border-radius:10px;
+    font-weight:600;
+}
+
+.btn-outline-secondary{
+    border-radius:10px;
+}
+
+@media(max-width:768px){
+
+    .listing-preview{
+        flex-direction:column;
+        text-align:center;
+    }
+
+    .shop-preview{
+        width:100%;
+        height:220px;
+    }
+
+    .edit-card{
+        padding:25px;
+    }
+}

@@ -1,0 +1,351 @@
+{% load static %}
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Vendor Dashboard | UNICROSS Vendor System</title>
+
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/css/bootstrap.min.css" rel="stylesheet">
+  <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css" rel="stylesheet">
+
+  <link rel="stylesheet" href="{% static 'css/dashboard.css' %}">
+</head>
+
+<body class="dash-body">
+
+<!-- ================= TOPBAR ================= -->
+<nav class="navbar navbar-expand-lg navbar-light bg-white border-bottom sticky-top">
+  <div class="container">
+
+    <a class="navbar-brand fw-bold" href="#">
+      <img src="{% static 'images/school.png' %}" alt="UNICROSS Logo" width="180px">
+    </a>
+
+    <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#dashNav">
+      <span class="navbar-toggler-icon"></span>
+    </button>
+
+    <div id="dashNav" class="collapse navbar-collapse">
+
+      <ul class="navbar-nav mx-lg-auto mt-3 mt-lg-0 gap-lg-2">
+        <li class="nav-item"><a class="nav-link" href="#listing">My Listing</a></li>
+        <li class="nav-item"><a class="nav-link" href="#submit">Submit Business</a></li>
+        <li class="nav-item"><a class="nav-link" href="#support">Support</a></li>
+      </ul>
+
+      <div class="d-flex align-items-center gap-2 mt-3 mt-lg-0">
+        <div class="dash-user small text-muted d-none d-lg-inline">
+          <i class="fa-solid fa-user me-1"></i> Welcome, {{ request.user.first_name }}
+        </div>
+        <a class="btn btn-outline-primary btn-sm px-3" href="{% url 'accounts:logout' %}">Logout</a>
+      </div>
+
+    </div>
+  </div>
+</nav>
+  {% if messages %}
+<div class="container mt-2 d-flex justify-content-center">
+  <div style="max-width: 320px; width: 100%;">
+
+    {% for message in messages %}
+      <div class="alert alert-{{ message.tags }} alert-dismissible fade show text-center py-2 px-2 small mb-2 shadow-sm"
+           role="alert"
+           style="border-radius: 10px;">
+        {{ message }}
+        <button type="button" class="btn-close" data-bs-dismiss="alert"></button>
+      </div>
+    {% endfor %}
+
+  </div>
+</div>
+{% endif %}
+
+<!-- ================= HERO ================= -->
+<header class="dash-hero">
+  <div class="container py-4 py-lg-5">
+    <div class="row g-3 align-items-center">
+
+      <div class="col-lg-8">
+        <div class="dash-kicker mb-2">
+          <i class="fa-solid fa-store me-2"></i>
+          Vendor Account • UNICROSS Business Listing
+        </div>
+
+        <h1 class="h3 fw-bold mb-2">Vendor Dashboard Overview</h1>
+
+        <p class="text-muted mb-0">
+          Manage your campus business listing, update your pricing and business hours,
+          and monitor approval status.
+        </p>
+      </div>
+
+      <div class="col-lg-4">
+        <div class="dash-stats">
+
+          <div class="stat-card">
+            <div class="stat-icon">
+              <i class="fa-solid fa-hourglass-half"></i>
+            </div>
+            <div>
+              <div class="small text-muted">Pending</div>
+              <div class="fw-bold fs-5">{{ pending_count }}</div>
+            </div>
+          </div>
+
+          <div class="stat-card">
+            <div class="stat-icon">
+              <i class="fa-solid fa-circle-check"></i>
+            </div>
+            <div>
+              <div class="small text-muted">Approved</div>
+              <div class="fw-bold fs-5">{{ approved_count }}</div>
+            </div>
+          </div>
+
+        </div>
+      </div>
+
+    </div>
+  </div>
+</header>
+
+
+<!-- ================= MAIN CONTENT ================= -->
+<main class="py-4">
+  <div class="container">
+    <div class="row g-4">
+
+      <!-- LEFT COLUMN -->
+      <div class="col-12 col-lg-8">
+
+        <!-- SUBMIT BUSINESS -->
+        <section id="submit" class="dash-card p-4 p-md-5">
+
+          <div class="d-flex align-items-start justify-content-between gap-2 mb-4">
+            <div>
+              <h2 class="h5 fw-bold mb-1">Submit Business for Listing</h2>
+              <p class="text-muted mb-0 small">
+                Fill in your business information for review and approval.
+              </p>
+            </div>
+
+            <span class="chip chip-green">New Listing</span>
+          </div>
+
+          <form action="{% url 'dashboard:submit_business' %}" method="post" enctype="multipart/form-data">
+            {%csrf_token%}
+            <div class="row g-3">
+              <div class="col-md-6">
+                <label class="form-label">Business Name</label>
+                <input type="text" class="form-control" name="business_name" placeholder="Enter business name" required>
+              </div>
+
+              <div class="col-md-6">
+                <label class="form-label">Business Address</label>
+                <input type="text" class="form-control" name="address" placeholder="Enter address" required>
+              </div>
+
+              <div class="col-md-6">
+                <label class="form-label">Campus Location</label>
+                <select class="form-select" name="campus" required>
+                  <option>Select Campus</option>
+                  <option>Calabar</option>
+                  <option>Ogoja</option>
+                  <option>Okuku</option>
+                  <option>Obubra</option>
+                </select>
+              </div>
+
+              <div class="col-md-6">
+                <label class="form-label">Business Type</label>
+                <select class="form-select" name="business_type" required>
+                  <option>Select Business Type</option>
+                  <option>Food Vendor</option>
+                  <option>Laundry Services</option>
+                  <option>Printing Services</option>
+                  <option>Pastry</option>
+                  <option>Fashion</option>
+                  <option>Shoe Making</option>
+                  <option>Tech Services</option>
+                  <option>Other</option>
+                </select>
+              </div>
+
+              <div class="col-md-6">
+                <label class="form-label">Price Range</label>
+                <input type="text" class="form-control" name="price_range" placeholder="₦500 - ₦5,000" required>
+              </div>
+
+              <div class="col-md-6">
+                    <label class="form-label">Opening Time</label>
+                    <input type="time" class="form-control" name="business_open" required>
+                  </div>
+
+                  <div class="col-md-6">
+                    <label class="form-label">Closing Time</label>
+                    <input type="time" class="form-control" name="business_close" required>
+                  </div>
+              <div class="col-12">
+                <label class="form-label">Upload Shop Front Image</label>
+                <input type="file" class="form-control" name="image" required>
+              </div>
+
+              <div class="col-12 d-grid d-sm-flex gap-2 mt-2">
+                <button class="btn btn-primary btn-lg">
+                  Submit Listing <i class="fa-solid fa-arrow-right ms-2"></i>
+                </button>
+              </div>
+
+            </div>
+          </form>
+        </section>
+
+
+        <!-- MY LISTING -->
+        <section id="listing" class="dash-card p-4 p-md-5 mt-4">
+
+          <div class="d-flex justify-content-between align-items-center mb-3">
+            <div>
+              <h2 class="h5 fw-bold mb-1">My Business Listing</h2>
+              <p class="text-muted mb-0 small">
+                View and manage your submitted listing.
+              </p>
+            </div>
+
+            {% if listing %}
+
+  {% if listing.status == "approved" %}
+    <span class="status-pill status-approved">Approved</span>
+
+  {% elif listing.status == "pending" %}
+    <span class="status-pill status-pending">Pending</span>
+
+  {% else %}
+    <span class="status-pill status-rejected">Rejected</span>
+  {% endif %}
+
+{% endif %}
+          </div>
+
+          <div class="table-responsive">
+            <table class="table align-middle">
+
+              <thead>
+                <tr class="text-muted small">
+                  <th>Business Name</th>
+                  <th>Campus</th>
+                  <th>Type</th>
+                  <th>Hours</th>
+                  <th>Price Range</th>
+                  <th class="text-end">Action</th>
+                </tr>
+              </thead>
+
+             <tbody>
+{% if listings %}
+{% for listing in listings %}
+<tr>
+  <td>{{ listing.business_name }}</td>
+  <td>{{ listing.campus }}</td>
+  <td>{{ listing.business_type }}</td>
+  <td>{{ listing.business_open }}</td>
+  <td>{{ listing.price_range }}</td>
+
+ <td class="text-end">
+
+  {% if listing.status == "approved" %}
+    <a href="{% url 'dashboard:edit' listing.id %}" class="btn btn-outline-primary btn-sm">
+      <i class="fa-solid fa-pen-to-square me-1"></i>
+      Edit Listing
+    </a>
+
+  {% elif listing.status == "pending" %}
+    <button class="btn btn-outline-secondary btn-sm" disabled>
+      Awaiting Approval
+    </button>
+
+  {% else %}
+    <button class="btn btn-danger btn-sm" disabled>
+      Rejected
+    </button>
+  {% endif %}
+
+</td>
+</tr>
+{% endfor %}
+{% else %}
+<tr>
+  <td colspan="6" class="text-center text-muted">
+    No business listing yet
+  </td>
+</tr>
+{% endif %}
+</tbody>
+
+            </table>
+          </div>
+
+          <div class="small text-muted mt-3">
+            Edit Listing becomes available only after approval.
+          </div>
+
+        </section>
+
+      </div>
+
+
+      <!-- RIGHT COLUMN -->
+      <div class="col-12 col-lg-4">
+
+        <!-- STATUS GUIDE -->
+        <section class="dash-card p-4">
+          <h2 class="h6 fw-bold mb-2">Listing Status Guide</h2>
+
+          <div class="status-guide">
+
+            <div class="sg-item">
+              <span class="status-pill status-pending">Pending</span>
+              <span class="small text-muted">Your listing is awaiting admin review.</span>
+            </div>
+
+            <div class="sg-item">
+              <span class="status-pill status-approved">Approved</span>
+              <span class="small text-muted">Your listing is live on the platform.</span>
+            </div>
+
+          </div>
+        </section>
+
+
+        <!-- SUPPORT -->
+        <section id="support" class="dash-card p-4 mt-4">
+          <h2 class="h6 fw-bold mb-2">Help & Support</h2>
+
+          <p class="text-muted small mb-3">
+            Need assistance with your listing?
+          </p>
+
+          <div class="d-flex flex-wrap gap-2">
+            <a class="btn btn-outline-primary" href="#">FAQs</a>
+            <a class="btn btn-outline-primary" href="#">Contact Support</a>
+          </div>
+        </section>
+
+      </div>
+
+    </div>
+  </div>
+</main>
+
+
+<!-- ================= FOOTER ================= -->
+<footer class="text-center py-3 small text-muted footer-custom">
+  © 2026 UNICROSS Vendor System
+</footer>
+
+
+<!-- ================= JS ================= -->
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/js/bootstrap.bundle.min.js"></script>
+</body>
+</html>

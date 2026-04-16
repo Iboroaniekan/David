@@ -1,0 +1,300 @@
+{%load static %}
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>UNICROSS VENDOR SYSTEM</title>
+
+    <!-- Bootstrap -->
+     <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/css/bootstrap.min.css" rel="stylesheet" integrity="sha384-sRIl4kxILFvY47J16cr9ZwB07vP4J8+LH7qKQnuqkuIAvNWLzeN8tE5YBujZqJLB" crossorigin="anonymous">
+
+    <!-- Font Awesome -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/7.0.0/css/all.min.css">
+     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+
+    <!-- Custom CSS -->
+    <link rel="stylesheet" href="{% static 'css/styles.css' %}">
+
+    <!-- Bootstrap Icons -->
+     <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.css" rel="stylesheet">
+</head>
+
+<body>
+
+<!-- ================= NAVBAR ================= -->
+<!-- ================= NAVBAR ================= -->
+<nav class="navbar navbar-expand-lg bg-light shadow-sm">
+    <div class="container">
+
+        <!-- LOGO -->
+        <a class="navbar-brand fw-bold" href="#">
+            <img src="{% static 'images/school.png' %}" alt="UNICROSS" width="180px">
+        </a>
+
+        <!-- TOGGLE -->
+        <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav">
+            <span class="navbar-toggler-icon"></span>
+        </button>
+
+        <!-- NAV LINKS -->
+        <div class="collapse navbar-collapse" id="navbarNav">
+            <ul class="navbar-nav ms-auto align-items-center">
+
+                <li class="nav-item">
+                    <a class="nav-link fw-semibold text-dark ms-3" href="{% url 'frontend:home' %}">Home</a>
+                </li>
+
+                <li class="nav-item">
+                    <a class="nav-link fw-semibold text-dark ms-3" href="#">About</a>
+                </li>
+
+                <li class="nav-item">
+                    <a class="nav-link fw-semibold text-dark ms-3" href="#">Vendors</a>
+                </li>
+                 <li class="nav-item">
+                    <a class="nav-link fw-semibold text-dark ms-3" href="#">Contact Us</a>
+                </li>
+                <!-- SIGNUP -->
+                <li class="nav-item ms-3">
+                    <a href="{% url 'accounts:signup' %}" class="nav-link fw-semibold text-dark"> Signup</a>
+                </li>
+
+                <!-- LOGIN -->
+                <li class="nav-item ms-2">
+                    <a href="{% url 'accounts:login' %}" class="nav-link fw-semibold text-dark ">Login</a>
+                </li>
+
+            </ul>
+        </div>
+    </div>
+</nav>
+
+<!-- ================= HERO ================= -->
+<main>
+    <div id="carouselExampleCaptions" class="carousel slide">
+  <div class="carousel-indicators">
+    <button type="button" data-bs-target="#carouselExampleCaptions" data-bs-slide-to="0" class="active" aria-current="true" aria-label="Slide 1"></button>
+    <button type="button" data-bs-target="#carouselExampleCaptions" data-bs-slide-to="1" aria-label="Slide 2"></button>
+  </div>
+  <div class="carousel-inner">
+    <div class="carousel-item active c-item">
+      <img src="{% static 'images/unicross-background.jpg' %}" class="d-block w-100 c-img" alt="...">
+      <div class="carousel-caption top-0 mt-5 d-block ">
+        <h3 class="mt-5 fw-bold ">WELCOME TO</h3>
+        <h1 class="mt-5 fw-bold">UNIVERSITY OF CROSS RIVER STATE</h1>
+        <h3 class="fs-5 mt-5 fw-bold">BUSINESS LISTING INFORMATION MANAGEMENT SYSTEM</h3>
+      </div>
+    </div>
+    <div class="carousel-item c-item-1">
+      <img src="{% static 'images/download.jpeg' %}" class="d-block w-100  c-img-1" alt="...">
+      <div class="carousel-caption cl-2 d-block ">   
+     
+        <h1 class="fs-2 fw-bold mt-5  ">UNICROSS VC LEADS DELEGATION TO GOVERNMENT HOUSE,  PRESENTS AWARD-WINNING INNOVATIONS TO VISITOR</h1>
+        <p>The Vice Chancellor University of Cross River State (UNICROSS), Prof. Francisca Bassey, recently,....</p>
+         <button class="btn btn-primary px-3 py-2 mt-3">READ MORE</button>
+      </div>
+    </div>
+  </div>
+  <button class="carousel-control-prev" type="button" data-bs-target="#carouselExampleCaptions" data-bs-slide="prev">
+    <span class="carousel-control-prev-icon" aria-hidden="true"></span>
+    <span class="visually-hidden">Previous</span>
+  </button>
+  <button class="carousel-control-next" type="button" data-bs-target="#carouselExampleCaptions" data-bs-slide="next">
+    <span class="carousel-control-next-icon" aria-hidden="true"></span>
+    <span class="visually-hidden">Next</span>
+  </button>
+</div>
+</main>
+
+
+<!-- ================= VERIFIED VENDORS ================= -->
+<section class="py-5 bg-light">
+    <div class="container">
+
+        <h2 class="text-center mb-4">Verified <span style="border-bottom: 3px solid rgb(68, 13, 219); padding-bottom: 3px;">Campus</span> Vendors</h2>
+
+
+       <!-- VENDORS GRID -->
+<div class="row g-2">
+
+    {% for listing in featured_listings %}
+    <div class="col-md-3">
+        <div class="card shadow-sm h-100">
+
+            <img src="{{ listing.image.url }}"
+                 class="card-img-top"
+                 alt="{{ listing.business_name }}">
+
+            <div class="card-body">
+                <h5 class="card-title text-primary">
+                    {{ listing.business_name }}
+                </h5>
+
+                <p class="mb-1">
+                    <strong>Location:</strong> {{ listing.campus }}
+                </p>
+
+                <p class="mb-1">
+                    <strong>Type:</strong> {{ listing.business_type }}
+                </p>
+
+                <p class="mb-1">
+                    <strong>Address:</strong> {{ listing.address }}
+                </p>
+
+                <p class="mb-1">
+                    <strong>Price Range:</strong> {{ listing.price_range }}
+                </p>
+
+                <p class="mb-1">
+                    <strong>Hours:</strong> {{ listing.business_open }} - {{ listing.business_close }}
+                </p>
+
+               {% if listing.is_open_now %}
+    <span class="badge bg-success">Open</span>
+{% else %}
+    <span class="badge bg-danger">Closed</span>
+{% endif %}
+            </div>
+        </div>
+    </div>
+    {% empty %}
+    <div class="col-12">
+        <div class="alert alert-light text-center border">
+            No approved vendors available yet.
+        </div>
+    </div>
+    {% endfor %}
+
+</div>
+      <div class="text-center mt-4">
+    <a href="{% url 'frontend:vendors' %}" class="btn btn-outline-primary px-4">
+        See More
+    </a>
+</div>
+</section>
+
+<!-- ================= FOOTER ================= -->
+<section class="elib-banner py-4">
+<div class="container">
+<div class="row align-items-center">
+<div class="col-md-8 d-flex align-items-center gap-3">
+<img src="{% static 'images/lo.png' %}" alt="logo" height="45">
+<div>
+<h5 class="mb-1 fw-bold">E-LIBRARY</h5>
+<p class="mb-0 small">Electronic library where you can have access to books, journals and articles</p>
+</div>
+</div>
+<div class="col-md-4 text-md-end mt-3 mt-md-0">
+<a href="#" class="btn rounded-pill px-4">Visit the E-Library</a>
+</div>
+</div>
+</div>
+</section>
+<!-- FOOTER -->
+<footer class="footer pt-5">
+<div class="container">
+
+
+<div class="row gy-4">
+<!-- OUR CAMPUSES -->
+<div class="col-md-4">
+<h6>OUR CAMPUSES</h6>
+<div class="row">
+<div class="col-6">
+<ul class="list-unstyled small">
+<li><a href="#">CALABAR CAMPUS</a></li>
+<li><a href="#">OGOJA CAMPUS</a></li>
+</ul>
+</div>
+<div class="col-6">
+<ul class="list-unstyled small">
+<li><a href="#">OBUBRA CAMPUS</a></li>
+<li><a href="#">OKUKU CAMPUS</a></li>
+</ul>
+</div>
+</div>
+</div>
+   <!-- FACULTIES -->
+<div class="col-md-5">
+<h6>FACULTIES</h6>
+<div class="row small">
+<div class="col-6">
+<ul class="list-unstyled">
+<li><a href="#">Agriculture and Forestry</a></li>
+<li><a href="#">Basic Medical Sciences</a></li>
+<li><a href="#">Communication Technology</a></li>
+<li><a href="#">Engineering</a></li>
+<li><a href="#">Management Science</a></li>
+</ul>
+</div>
+<div class="col-6">
+<ul class="list-unstyled">
+<li><a href="#">Architecture</a></li>
+<li><a href="#">Biological Sciences</a></li>
+<li><a href="#">Education</a></li>
+<li><a href="#">Environmental Sciences</a></li>
+<li><a href="#">Physical Sciences</a></li>
+<li><a href="#">Computing</a></li>
+</ul>
+</div>
+</div>
+</div>
+<!-- HELP & SUPPORT -->
+<div class="col-md-3">
+<h6>HELP & SUPPORT</h6>
+<ul class="list-unstyled small">
+<li><a href="#">24x7 Live help</a></li>
+<li><a href="#">Feedback</a></li>
+<li><a href="#">Safety Tips</a></li>
+<li><a href="#">Contact us</a></li>
+<li><a href="#">FAQs</a></li>
+</ul>
+</div>
+</div>
+<hr class="my-4 border-secondary" />
+
+<!-- LOWER FOOTER -->
+<div class="row gy-4 align-items-center pb-4">
+<!-- GET IN TOUCH -->
+<div class="col-md-4 small">
+<h6>GET IN TOUCH</h6>
+<p class="mb-1"><i class="bi bi-geo-alt"></i> CRUTECH P.M.B 1123, Calabar, Cross River State, Nigeria.</p>
+<p class="mb-1"><i class="bi bi-telephone"></i> (+234) 805-212-9091</p>
+<p class="mb-0"><i class="bi bi-envelope"></i> info@unicross.edu.ng</p>
+</div>
+<!-- APPS -->
+<div class="col-md-4 text-center">
+<h6>DOWNLOAD OUR FREE MOBILE APPS</h6>
+<div class="d-flex justify-content-center gap-2 mt-2">
+<img src="https://developer.apple.com/assets/elements/badges/download-on-the-app-store.svg" height="40" alt="App Store">
+<img src="https://upload.wikimedia.org/wikipedia/commons/7/78/Google_Play_Store_badge_EN.svg" height="40" alt="Google Play">
+</div>
+</div>
+<!-- SOCIAL MEDIA -->
+<div class="col-md-4 text-md-end text-center">
+<h6>SOCIAL MEDIA</h6>
+<div class="d-flex justify-content-md-end justify-content-center gap-3 mt-2">
+<a href="#"><i class="bi bi-facebook fs-5"></i></a>
+<a href="#"><i class="bi bi-twitter-x fs-5"></i></a>
+<a href="#"><i class="bi bi-google fs-5"></i></a>
+<a href="#"><i class="bi bi-youtube fs-5"></i></a>
+<a href="#"><i class="bi bi-whatsapp fs-5"></i></a>
+</div>
+</div>
+</div>
+</div>
+<!-- COPYRIGHT -->
+<div class="footer-bottom text-center py-3">
+Copyright © 2026 All Rights Reserved. Developed By Joe David
+</div>
+</footer>
+
+
+<!-- Bootstrap JS -->
+ <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/js/bootstrap.bundle.min.js" integrity="sha384-FKyoEForCGlyvwx9Hj09JcYn3nv7wiPVlz7YYwJrWVcXK/BmnVDxM+D2scQbITxI" crossorigin="anonymous"></script>
+
+
+</body>
+</html>

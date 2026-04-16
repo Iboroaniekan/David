@@ -1,0 +1,183 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <title>All Verified Vendors</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/css/bootstrap.min.css" rel="stylesheet">
+</head>
+
+<body>
+    <!-- ================= NAVBAR ================= -->
+<nav class="navbar navbar-expand-lg bg-light shadow-sm">
+    <div class="container">
+
+        <!-- LOGO -->
+        <a class="navbar-brand fw-bold" href="#">
+            <img src="{% static 'images/school.png' %}" alt="UNICROSS" width="180px">
+        </a>
+
+        <!-- TOGGLE -->
+        <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav">
+            <span class="navbar-toggler-icon"></span>
+        </button>
+
+        <!-- NAV LINKS -->
+        <div class="collapse navbar-collapse" id="navbarNav">
+            <ul class="navbar-nav ms-auto align-items-center">
+
+                <li class="nav-item">
+                    <a class="nav-link fw-semibold text-dark ms-3" href="{% url 'frontend:home' %}">Home</a>
+                </li>
+
+                <li class="nav-item">
+                    <a class="nav-link fw-semibold text-dark ms-3" href="#">About</a>
+                </li>
+
+                <li class="nav-item">
+                    <a class="nav-link fw-semibold text-dark ms-3" href="#">Vendors</a>
+                </li>
+                 <li class="nav-item">
+                    <a class="nav-link fw-semibold text-dark ms-3" href="#">Contact Us</a>
+                </li>
+                <!-- SIGNUP -->
+                <li class="nav-item ms-3">
+                    <a href="#" class="nav-link fw-semibold text-dark">NewsLetter</a>
+                </li>
+
+                <!-- LOGIN -->
+                <li class="nav-item ms-2">
+                    <a href="{% url 'accounts:login' %}" class="nav-link fw-semibold text-dark ">Login</a>
+                </li>
+
+            </ul>
+        </div>
+    </div>
+</nav>
+
+<div class="container py-5">
+
+    <h2 class="text-center mb-4">All Verified Vendors</h2>
+ <!-- FILTER SECTION -->
+        <form method="get" class="row mb-4">
+
+            <div class="col-md-4">
+                <select name="campus" class="form-select">
+    <option value="all" {% if not campus or campus == "all" %}selected{% endif %}>
+        All Campuses
+    </option>
+
+    <option value="Calabar Campus"
+        {% if campus == "Calabar Campus" %}selected{% endif %}>
+        Calabar Campus
+    </option>
+
+    <option value="Ogoja Campus"
+        {% if campus == "Ogoja Campus" %}selected{% endif %}>
+        Ogoja Campus
+    </option>
+
+    <option value="Okuku Campus"
+        {% if campus == "Okuku Campus" %}selected{% endif %}>
+        Okuku Campus
+    </option>
+
+    <option value="Obubra Campus"
+        {% if campus == "Obubra Campus" %}selected{% endif %}>
+        Obubra Campus
+    </option>
+</select>
+            </div>
+
+            <div class="col-md-4">
+                <select class="form-select" name="business_type">
+                    <option value="all" selected>Filter by Business Type</option>
+                   <option value="Food Vendor">Food Vendor</option>
+                  <option value="Laundry Services">Laundry Services</option>
+                  <option value="Printing Services">Printing Services</option>
+                  <option value="Pastry">Pastry</option>
+                  <option value="Fashion">Fashion</option>
+                  <option value="Shoe Making">Shoe Making</option>
+                  <option value="Tech Services">Tech Services</option>
+                  <option value="Other">Other</option>
+                </select>
+            </div>
+
+            <div class="col-md-4">
+                <button class="btn btn-primary w-100">Apply Filter</button>
+            </div>
+
+    </form>
+          <!-- VENDORS GRID -->
+        <div class="row g-2">
+
+    {% for listing in page_obj %}
+    <div class="col-md-3">
+
+        <div class="card shadow-sm h-100">
+
+            <img src="{{ listing.image.url }}" class="card-img-top" alt="Vendor">
+
+            <div class="card-body">
+
+                <h5 class="card-title text-primary">
+                    {{ listing.business_name }}
+                </h5>
+
+                <p class="mb-1"><strong>Location:</strong> {{ listing.campus }}</p>
+                <p class="mb-1"><strong>Type:</strong> {{ listing.business_type }}</p>
+                 <p class="mb-1">
+                    <strong>Address:</strong> {{ listing.address }}
+                </p>
+                <p class="mb-1"><strong>Price Range:</strong> {{ listing.price_range }}</p>
+
+                <p class="mb-1">
+                    <strong>Hours:</strong> {{ listing.business_open }} - {{ listing.business_close }}
+                </p>
+
+                <!-- OPEN / CLOSED LOGIC -->
+                {% if listing.is_open_now %}
+                    <span class="badge bg-success">Open</span>
+                {% else %}
+                    <span class="badge bg-danger">Closed</span>
+                {% endif %}
+
+            </div>
+        </div>
+
+    </div>
+    {% endfor %}
+
+    <div class="d-flex justify-content-center mt-4 gap-2">
+
+    {% if page_obj.has_previous %}
+        <a class="btn btn-outline-primary"
+           href="?page={{ page_obj.previous_page_number }}">
+            Previous
+        </a>
+    {% endif %}
+
+    <span class="btn btn-light">
+        Page {{ page_obj.number }} of {{ page_obj.paginator.num_pages }}
+    </span>
+
+    {% if page_obj.has_next %}
+        <a class="btn btn-outline-primary"
+           href="?page={{ page_obj.next_page_number }}">
+            See More
+        </a>
+    {% endif %}
+
+</div>
+
+</div>
+    </div>
+   
+    
+
+    
+  
+
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/js/bootstrap.bundle.min.js" integrity="sha384-FKyoEForCGlyvwx9Hj09JcYn3nv7wiPVlz7YYwJrWVcXK/BmnVDxM+D2scQbITxI" crossorigin="anonymous"></script>
+
+</body>
+</html>
