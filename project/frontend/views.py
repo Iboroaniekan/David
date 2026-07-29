@@ -22,7 +22,14 @@ def home(request):
 def vendors_page(request):
 
     approved_listings = BusinessListing.objects.filter(status="approved").order_by("-created_at")
+    print("\n===== ALL BUSINESS TYPES =====")
 
+    for item in BusinessListing.objects.all():
+        print(
+            item.business_name,
+            "| Campus =", item.campus,
+            "| Type =", item.business_type
+        )
     # GET FILTER VALUES
     campus = request.GET.get("campus")
     business_type = request.GET.get("business_type")
@@ -38,6 +45,10 @@ def vendors_page(request):
     paginator = Paginator(approved_listings, 12)
     page_number = request.GET.get("page")
     page_obj = paginator.get_page(page_number)
+
+    print("Campus =", campus)
+    print("Business Type =", business_type)
+    print("Results Found =", approved_listings.count())  # ADD THIS
 
     return render(request, "frontend/vendors.html", {
         "page_obj": page_obj,

@@ -66,23 +66,23 @@
         All Campuses
     </option>
 
-    <option value="Calabar Campus"
-        {% if campus == "Calabar Campus" %}selected{% endif %}>
+    <option value="Calabar"
+        {% if campus == "Calabar" %}selected{% endif %}>
         Calabar Campus
     </option>
 
-    <option value="Ogoja Campus"
-        {% if campus == "Ogoja Campus" %}selected{% endif %}>
+    <option value="Ogoja"
+        {% if campus == "Ogoja" %}selected{% endif %}>
         Ogoja Campus
     </option>
 
-    <option value="Okuku Campus"
-        {% if campus == "Okuku Campus" %}selected{% endif %}>
+    <option value="Okuku"
+        {% if campus == "Okuku" %}selected{% endif %}>
         Okuku Campus
     </option>
 
-    <option value="Obubra Campus"
-        {% if campus == "Obubra Campus" %}selected{% endif %}>
+    <option value="Obubra"
+        {% if campus == "Obubra" %}selected{% endif %}>
         Obubra Campus
     </option>
 </select>
@@ -103,7 +103,7 @@
             </div>
 
             <div class="col-md-4">
-                <button class="btn btn-primary w-100">Apply Filter</button>
+                <button type="submit" class="btn btn-primary w-100">Apply Filter</button>
             </div>
 
     </form>
@@ -162,7 +162,7 @@
 
     {% if page_obj.has_next %}
         <a class="btn btn-outline-primary"
-           href="?page={{ page_obj.next_page_number }}">
+           href="?page={{ page_obj.next_page_number }}&campus={{ campus }}&business_type={{ business_type }}">
             See More
         </a>
     {% endif %}

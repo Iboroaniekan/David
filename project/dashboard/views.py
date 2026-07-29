@@ -18,7 +18,7 @@ def dashboard(request):
 
     return render(request, "dashboard/dashboard.html", context)
 
-
+# Function to submit business details for vetting
 @login_required
 def submit_business(request):
 
@@ -41,7 +41,7 @@ def submit_business(request):
 
     return redirect("dashboard:home")
 
-
+#Function to edit business listing
 @login_required
 def edit_business(request, pk):
     # ✅ Ensure only owner can access this listing
